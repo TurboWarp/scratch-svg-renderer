@@ -64,6 +64,7 @@
         const scaleDisplay = document.getElementById("scale-display");
         const renderButton = document.getElementById("trigger-render");
 
+        ScratchSVGRenderer.loadFonts();
         const renderer = new ScratchSVGRenderer.SVGRenderer(renderCanvas);
 
         let loadedSVGString = "";

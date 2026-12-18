@@ -1,7 +1,7 @@
 /**
  * @fileOverview Import bitmap data into Scratch 3.0, resizing image as necessary.
  */
-const getFonts = require('scratch-render-fonts');
+const getFonts = require('@turbowarp/scratch-render-fonts');
 
 const xmlEscape = str => str.replace(/[<>&'"]/g, c => {
     switch (c) {

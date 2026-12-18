@@ -11,7 +11,7 @@ module.exports = {
     devtool: 'cheap-module-source-map',
     target: 'web',
     entry: {
-        'scratch-svg-renderer': './src/index.js'
+        'scratch-svg-renderer': './src/playground/index.js'
     },
     output: {
         library: 'ScratchSVGRenderer',
@@ -24,19 +24,25 @@ module.exports = {
         rules: [{
             include: [
                 path.resolve('src'),
-                path.resolve('node_modules', 'scratch-render-fonts')
+                path.resolve('node_modules', '@turbowarp', 'scratch-render-fonts')
             ],
             test: /\.js$/,
             loader: 'babel-loader',
             options: {
                 presets: [['env', {targets: {}}]]
             }
+        }, {
+            test: /\.woff2$/,
+            loader: 'url-loader',
+            options: {
+                esModule: false
+            }
         }]
     },
     plugins: [
         new CopyWebpackPlugin([
             {
-                from: 'src/playground'
+                from: 'src/playground/index.html'
             }
         ])
     ]
