@@ -1,8 +1,7 @@
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const defaultsDeep = require('lodash.defaultsdeep');
 const path = require('path');
 
-const base = {
+module.exports = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devServer: {
         contentBase: false,
@@ -10,8 +9,16 @@ const base = {
         port: process.env.PORT || 8576
     },
     devtool: 'cheap-module-source-map',
+    target: 'web',
     entry: {
         'scratch-svg-renderer': './src/index.js'
+    },
+    output: {
+        library: 'ScratchSVGRenderer',
+        libraryTarget: 'umd',
+        path: path.resolve('playground'),
+        publicPath: '/',
+        filename: '[name].js'
     },
     module: {
         rules: [{
@@ -26,50 +33,11 @@ const base = {
             }
         }]
     },
-    plugins: []
-};
-
-module.exports = [
-    defaultsDeep({}, base, {
-        target: 'web',
-        output: {
-            library: 'ScratchSVGRenderer',
-            libraryTarget: 'umd',
-            path: path.resolve('playground'),
-            publicPath: '/',
-            filename: '[name].js'
-        },
-        plugins: base.plugins.concat([
-            new CopyWebpackPlugin([
-                {
-                    from: 'src/playground'
-                }
-            ])
+    plugins: [
+        new CopyWebpackPlugin([
+            {
+                from: 'src/playground'
+            }
         ])
-    }),
-    defaultsDeep({}, base, {
-        output: {
-            library: 'ScratchSVGRenderer',
-            libraryTarget: 'umd',
-            path: path.resolve('dist', 'web'),
-            filename: '[name].js'
-        },
-        module: {
-            rules: [{
-                options: {
-                    presets: [['env', {targets: {browsers: [
-                        'chrome >= 70',
-                        'chromeandroid >= 70',
-                        'ios >= 12',
-                        'safari >= 12',
-                        'edge >= 18',
-                        'firefox >= 68'
-                    ]}}]]
-                }
-            }]
-        },
-        optimization: {
-            minimize: process.env.NODE_ENV === 'production'
-        }
-    })
-];
+    ]
+};

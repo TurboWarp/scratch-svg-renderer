@@ -4,7 +4,6 @@ import globals from 'globals';
 
 export default defineConfig(
     globalIgnores([
-        'dist/',
         'playground/'
     ]),
 
