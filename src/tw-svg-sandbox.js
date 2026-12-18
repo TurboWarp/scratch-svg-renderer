@@ -40,7 +40,6 @@ const getSandbox = () => {
         // It would be better to use srcdoc instead of document.write(), but srcdoc would make us wait until the load
         // event so we would have to become async.
         iframe.contentDocument.open();
-        /* eslint-disable max-len */
         iframe.contentDocument.write(`
         <!DOCTYPE html>
         <html>
@@ -51,7 +50,6 @@ const getSandbox = () => {
             <body></body>
         </html>
         `);
-        /* eslint-enable max-len */
         iframe.contentDocument.close();
     }
 

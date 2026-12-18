@@ -144,7 +144,6 @@ const transformText = svgTag => {
         if (text && textElement.childElementCount === 0) {
             textElement.textContent = '';
             const lines = text.split('\n');
-            text = '';
             for (const line of lines) {
                 const tspanNode = SvgElement.create('tspan');
                 tspanNode.setAttribute('x', '0');
