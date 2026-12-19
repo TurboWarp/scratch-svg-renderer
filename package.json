@@ -23,7 +23,6 @@
   },
   "dependencies": {
     "@turbowarp/nanolog": "^1.0.1",
-    "base64-js": "1.5.1",
     "dompurify": "^3.5.1",
     "transformation-matrix": "3.1.0"
   },

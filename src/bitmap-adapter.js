@@ -1,4 +1,16 @@
-const base64js = require('base64-js');
+const encodeBase64 = bytes => {
+    if (typeof bytes.toBase64 === 'function') {
+        return bytes.toBase64();
+    }
+
+    const chunkSize = 3 * 8192;
+    let base64 = '';
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(i, i + chunkSize);
+        base64 += btoa(String.fromCharCode.apply(null, chunk));
+    }
+    return base64;
+};
 
 /**
  * Adapts Scratch 2.0 bitmaps for use in scratch 3.0
@@ -139,9 +151,12 @@ class BitmapAdapter {
         const BASE64_MARKER = ';base64,';
         const base64Index = dataURI.indexOf(BASE64_MARKER) + BASE64_MARKER.length;
         const base64 = dataURI.substring(base64Index);
-        const raw = window.atob(base64);
+        if (typeof Uint8Array.fromBase64 === 'function') {
+            return Uint8Array.fromBase64(base64);
+        }
+        const raw = atob(base64);
         const rawLength = raw.length;
-        const array = new Uint8Array(new ArrayBuffer(rawLength));
+        const array = new Uint8Array(rawLength);
 
         for (let i = 0; i < rawLength; i++) {
             array[i] = raw.charCodeAt(i);
@@ -150,7 +165,7 @@ class BitmapAdapter {
     }
 
     convertBinaryToDataURI (arrayBuffer, contentType) {
-        return `data:${contentType};base64,${base64js.fromByteArray(new Uint8Array(arrayBuffer))}`;
+        return `data:${contentType};base64,${encodeBase64(new Uint8Array(arrayBuffer))}`;
     }
 }
 
