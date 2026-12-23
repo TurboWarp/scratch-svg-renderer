@@ -209,7 +209,7 @@ const transformMeasurements = svgTag => {
     // This allows us to use `getBBox` on the page,
     // which returns the full bounding-box of all drawn SVG
     // elements, similar to how Scratch 2.0 did measurement.
-    const svgSpot = document.createElement('span');
+    const svgSpot = sandbox.ownerDocument.createElement('span');
     // Since we're adding user-provided SVG to document.body,
     // sanitizing is required. This should not affect bounding box calculation.
     // outerHTML is attribute of Element (and not HTMLElement), so use it instead of
